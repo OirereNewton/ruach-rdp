@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ruach Data Platform — Africa's Data Engine & Refinery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0b08;--surf:#131109;--surf2:#1a1812;--surf3:#22201a;
+  --ember:#c8572a;--ember2:#a3421c;--ember3:#e8795a;
+  --edim:rgba(200,87,42,0.14);--edim2:rgba(200,87,42,0.06);
+  --gold:#d4a843;--gdim:rgba(212,168,67,0.12);
+  --paper:#f5f1e8;--paper2:#ede9e0;--muted:#7a746e;--muted2:#4a453f;
+  --brd:rgba(200,87,42,0.16);--brd2:rgba(245,241,232,0.06);--brd3:rgba(245,241,232,0.1);
+  --green:#2ea86b;--gdim2:rgba(46,168,107,0.12);
+  --blue:#3d7de0;--bdim:rgba(61,125,224,0.12);
+  --red:#d94040;--rdim:rgba(217,64,64,0.12);
+  --syne:'Syne',sans-serif;--body:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html,body{height:100%;overflow:hidden;font-family:var(--body);background:var(--bg);color:var(--paper);font-size:14px}
+button{font-family:var(--body);cursor:pointer}
+.shell{display:grid;grid-template-rows:52px 1fr;grid-template-columns:240px 1fr;height:100vh;overflow:hidden}
+/* TOP */
+.top{grid-column:1/-1;background:var(--surf);border-bottom:1px solid var(--brd);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;}
+.logo{display:flex;align-items:center;gap:0.5rem}
+.lmark{width:28px;height:28px;background:var(--ember);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--syne);font-weight:800;font-size:0.85rem;color:var(--paper)}
+.lname{font-family:var(--syne);font-weight:800;font-size:1rem;color:var(--paper);letter-spacing:-0.02em}
+.lname em{color:var(--ember);font-style:normal}
+.tsep{width:1px;height:26px;background:var(--brd2)}
+.ttag{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ember);border:1px solid var(--brd);padding:0.18rem 0.55rem;border-radius:2px}
+.tproj{font-size:0.78rem;color:var(--muted);display:flex;align-items:center;gap:0.4rem}
+.tproj strong{color:var(--paper2)}
+.tr{margin-left:auto;display:flex;align-items:center;gap:1rem}
+.live{display:flex;align-items:center;gap:0.35rem;font-family:var(--mono);font-size:0.65rem;color:var(--green)}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pu 2s infinite}
+@keyframes pu{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--ember),var(--gold));display:flex;align-items:center;justify-content:center;font-family:var(--syne);font-size:0.7rem;font-weight:700;color:var(--paper)}
+/* SIDE */
+.side{background:var(--surf);border-right:1px solid var(--brd2);overflow-y:auto;padding:0.75rem 0;scrollbar-width:thin;scrollbar-color:var(--surf3) transparent;}
+.ssec{padding:0.75rem 1rem 0.3rem;font-family:var(--mono);font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted2)}
+.ni{display:flex;align-items:center;gap:0.6rem;padding:0.52rem 1rem;cursor:pointer;font-size:0.82rem;font-weight:500;color:rgba(245,241,232,0.5);transition:all 0.15s;border-left:2px solid transparent;}
+.ni:hover{color:var(--paper);background:rgba(245,241,232,0.025)}
+.ni.on{color:var(--paper);background:var(--edim);border-left-color:var(--ember)}
+.ni-i{width:16px;text-align:center;font-size:0.82rem}
+.nb{margin-left:auto;font-family:var(--mono);font-size:0.58rem;background:var(--ember);color:var(--paper);padding:0.1rem 0.4rem;border-radius:8px;line-height:1.4}
+.nb.g{background:var(--green)}.nb.go{background:var(--gold);color:var(--bg)}
+.pw{margin:0.75rem;border:1px solid var(--brd);border-radius:5px;overflow:hidden}
+.pwh{background:var(--edim);padding:0.5rem 0.8rem;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ember)}
+.pws{display:flex;align-items:center;gap:0.55rem;padding:0.52rem 0.8rem;font-size:0.78rem;color:rgba(245,241,232,0.45);border-top:1px solid var(--brd2);cursor:pointer;transition:all 0.15s;}
+.pws:hover{color:var(--paper);background:rgba(245,241,232,0.02)}
+.pws.done{color:rgba(245,241,232,0.65)}.pws.active{color:var(--paper);background:var(--edim)}
+.pwn{font-family:var(--mono);font-size:0.58rem;color:var(--ember);width:14px}
+.pwd{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted2);flex-shrink:0}
+.pws.done .pwd{background:var(--green);border-color:var(--green)}
+.pws.active .pwd{background:var(--ember);border-color:var(--ember);box-shadow:0 0 8px rgba(200,87,42,0.5)}
+/* MAIN */
+.main{overflow-y:auto;background:var(--bg);scrollbar-width:thin;scrollbar-color:var(--surf3) transparent}
+.scr{display:none;animation:fu 0.2s ease both}
+.scr.on{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* PH */
+.ph{padding:1.25rem 1.5rem 1rem;border-bottom:1px solid var(--brd2);display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.pht{font-family:var(--syne);font-size:1.15rem;font-weight:700;letter-spacing:-0.02em}
+.phs{font-size:0.76rem;color:var(--muted);margin-top:0.2rem}
+.pha{display:flex;gap:0.5rem;align-items:center;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:0.35rem;padding:0.45rem 0.9rem;border-radius:3px;font-size:0.78rem;font-weight:600;border:none;transition:all 0.15s;letter-spacing:0.01em}
+.bp{background:var(--ember);color:var(--paper)}.bp:hover{background:var(--ember2)}
+.bg{background:transparent;color:rgba(245,241,232,0.6);border:1px solid var(--brd2)}.bg:hover{color:var(--paper);border-color:var(--brd3)}
+.bgr{background:var(--gdim2);color:var(--green);border:1px solid rgba(46,168,107,0.2)}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;padding:1.25rem 1.5rem}
+.kpi{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;padding:1rem;transition:border-color 0.2s}
+.kpi:hover{border-color:var(--brd)}
+.kl{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.kv{font-family:var(--syne);font-size:1.75rem;font-weight:800;letter-spacing:-0.03em;line-height:1}
+.kv.e{color:var(--ember)}.kv.g{color:var(--green)}.kv.go{color:var(--gold)}.kv.b{color:var(--blue)}
+.ks{font-size:0.72rem;color:var(--muted);margin-top:0.3rem}.ks.up{color:var(--green)}
+/* CARDS */
+.row2{padding:0 1.5rem 1rem;display:grid;grid-template-columns:3fr 2fr;gap:0.75rem}
+.card{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;overflow:hidden}
+.ch{padding:0.8rem 1rem;border-bottom:1px solid var(--brd2);display:flex;align-items:center;justify-content:space-between}
+.ct{font-family:var(--syne);font-size:0.82rem;font-weight:700}
+.chip{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.07em;text-transform:uppercase;padding:0.15rem 0.5rem;border-radius:10px}
+.chip.e{background:var(--edim);color:var(--ember);border:1px solid var(--brd)}.chip.g{background:var(--gdim2);color:var(--green)}.chip.go{background:var(--gdim);color:var(--gold)}
+/* PIPELINE FLOW */
+.pflow{padding:1rem;display:flex;gap:0;align-items:stretch}
+.pfs{flex:1;text-align:center;padding:0.6rem 0.4rem;position:relative}
+.pfs+.pfs::before{content:'›';position:absolute;left:-4px;top:50%;transform:translateY(-50%);color:var(--muted2);font-size:1rem}
+.pfi{font-size:1.1rem;margin-bottom:0.35rem}
+.pfn{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem}
+.pfv{font-family:var(--syne);font-size:1rem;font-weight:700;color:var(--paper)}
+.pfb{height:3px;background:var(--surf2);border-radius:2px;margin-top:0.4rem;overflow:hidden}
+.pff{height:100%;border-radius:2px;transition:width 1.2s ease}
+/* ACTIVITY */
+.acts{padding:0.5rem 0.75rem}
+.act{display:flex;gap:0.6rem;padding:0.55rem 0;border-bottom:1px solid var(--brd2)}
+.act:last-child{border-bottom:none}
+.ai2{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0}
+.ai2.e{background:var(--edim);color:var(--ember)}.ai2.g{background:var(--gdim2);color:var(--green)}.ai2.go{background:var(--gdim);color:var(--gold)}.ai2.b{background:var(--bdim);color:var(--blue)}
+.at{font-size:0.76rem;color:rgba(245,241,232,0.65);line-height:1.45}.at strong{color:var(--paper)}
+.atm{font-family:var(--mono);font-size:0.6rem;color:var(--muted2);margin-top:0.1rem}
+/* ANNOTATE */
+.annw{display:grid;grid-template-columns:1fr 320px;height:calc(100vh - 52px - 61px);overflow:hidden}
+.annb{overflow-y:auto;padding:1rem 1.25rem}
+.tb{background:var(--surf);border:1px solid var(--brd2);border-radius:4px;padding:0.5rem 0.75rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.9rem;}
+.tbb{padding:0.3rem 0.6rem;border-radius:3px;font-size:0.72rem;font-weight:600;background:var(--surf2);color:rgba(245,241,232,0.55);border:1px solid var(--brd2);font-family:var(--body);transition:all 0.15s;cursor:pointer;}
+.tbb.on{background:var(--edim);color:var(--ember);border-color:var(--brd)}
+.tbsep{width:1px;height:18px;background:var(--brd2)}
+.aion{margin-left:auto;font-family:var(--mono);font-size:0.6rem;color:var(--green);border:1px solid rgba(46,168,107,0.2);padding:0.18rem 0.55rem;border-radius:2px;display:flex;align-items:center;gap:0.35rem}
+.aion::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:pu 1.5s infinite}
+.doc{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;padding:1.25rem;font-size:0.84rem;line-height:2;color:rgba(245,241,232,0.78);}
+.doc p{margin-bottom:1rem}.doc p:last-child{margin-bottom:0}
+.t{display:inline;padding:0.08rem 0.28rem;border-radius:2px;font-weight:600;cursor:pointer;position:relative}
+.tp{background:rgba(61,125,224,0.18);color:#8ab4f8;border-bottom:2px solid var(--blue)}
+.tl{background:rgba(46,168,107,0.18);color:#6ecf9a;border-bottom:2px solid var(--green)}
+.tc{background:rgba(212,168,67,0.18);color:#e8c47a;border-bottom:2px solid var(--gold)}
+.td{background:rgba(200,87,42,0.2);color:#e89070;border-bottom:2px solid var(--ember)}
+.to{background:rgba(160,100,200,0.18);color:#c09ee0;border-bottom:2px solid #a064c8}
+.t[data-c]:hover::after{content:attr(data-c);position:absolute;bottom:calc(100%+4px);left:50%;transform:translateX(-50%);background:var(--surf3);border:1px solid var(--brd);font-family:var(--mono);font-size:0.6rem;color:var(--green);padding:0.18rem 0.45rem;border-radius:3px;white-space:nowrap;z-index:99;pointer-events:none;}
+.leg2{display:flex;flex-wrap:wrap;gap:0.5rem;padding:0.65rem 0.85rem;background:var(--surf2);border-radius:4px;margin-top:0.75rem}
+.li{display:flex;align-items:center;gap:0.3rem;font-size:0.7rem;color:rgba(245,241,232,0.55)}
+.ld{width:8px;height:8px;border-radius:2px}
+.anns{background:var(--surf);border-left:1px solid var(--brd2);overflow-y:auto}
+.ash{padding:0.85rem 1rem;border-bottom:1px solid var(--brd2)}
+.ast{font-family:var(--syne);font-size:0.82rem;font-weight:700}
+.ass{font-size:0.72rem;color:var(--muted);margin-top:0.15rem}
+.asg{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;padding:0.75rem}
+.asst{background:var(--surf2);border-radius:4px;padding:0.55rem;text-align:center}
+.asn{font-family:var(--syne);font-size:1.05rem;font-weight:700;color:var(--ember)}
+.asl{font-family:var(--mono);font-size:0.56rem;text-transform:uppercase;color:var(--muted);margin-top:0.1rem}
+.esec{padding:0 0.75rem 0.5rem;font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted2)}
+.ent{border:1px solid var(--brd2);border-radius:4px;padding:0.55rem 0.7rem;margin:0 0.75rem 0.45rem;cursor:pointer;transition:all 0.15s;}
+.ent:hover{border-color:var(--brd)}
+.er{display:flex;align-items:center;justify-content:space-between}
+.etxt{font-size:0.78rem;font-weight:600;color:var(--paper)}
+.etype{font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;margin-top:0.1rem}
+.ecnf{font-family:var(--mono);font-size:0.65rem}
+.cb{height:2px;background:var(--surf2);border-radius:1px;margin-top:0.3rem;overflow:hidden}
+.cf{height:100%;border-radius:1px}
+.hitl{margin:0.75rem;padding:0.7rem 0.85rem;background:rgba(46,168,107,0.06);border:1px solid rgba(46,168,107,0.18);border-radius:4px;font-size:0.75rem;color:rgba(245,241,232,0.65);line-height:1.55;}
+.hitl strong{color:var(--green)}
+/* PROG */
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;padding:1.25rem}
+.cc{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;overflow:hidden}
+.cct{padding:0.6rem 0.9rem;border-bottom:1px solid var(--brd2);display:flex;align-items:center;gap:0.4rem}
+.dot{width:9px;height:9px;border-radius:50%}
+.fn2{font-family:var(--mono);font-size:0.68rem;color:var(--muted);margin-left:0.2rem}
+.code{padding:0.9rem 1rem;font-family:var(--mono);font-size:0.72rem;line-height:1.72;overflow-x:auto;max-height:320px;overflow-y:auto}
+.kw{color:#c792ea}.fn3{color:#82aaff}.str{color:#c3e88d}.num{color:#f78c6c}.cm{color:#546e7a;font-style:italic}.cls2{color:#ffcb6b}.df{color:var(--paper)}
+.lfc{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;overflow:hidden}
+.lfr{display:grid;grid-template-columns:1fr 60px 60px 70px;gap:0.5rem;padding:0.6rem 0.85rem;border-bottom:1px solid var(--brd2);align-items:center;font-size:0.78rem}
+.lfr.h{background:var(--surf2);font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)}
+.lfn{font-family:var(--mono);font-size:0.7rem;color:var(--paper)}
+.lfc2{font-family:var(--mono);font-size:0.68rem;color:var(--blue)}
+.lfa{font-family:var(--mono);font-size:0.68rem}
+.wsb{margin:0.75rem 0 0;padding:0.85rem;background:var(--surf2);border-radius:4px;border-left:3px solid var(--gold);font-size:0.78rem;color:rgba(245,241,232,0.7);line-height:1.65}
+.wsb strong{color:var(--gold)}
+.sav{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;padding:1rem;margin-top:0.75rem}
+.savt{font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.75rem}
+.savb{font-family:var(--syne);font-size:2.2rem;font-weight:800;color:var(--ember);line-height:1}
+.savl{font-size:0.72rem;color:var(--muted);margin-top:0.2rem}
+.savrs{margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--brd2);display:flex;flex-direction:column;gap:0.4rem}
+.savr{display:flex;justify-content:space-between;font-size:0.76rem}
+.savr span:first-child{color:var(--muted)}.savr span:last-child{font-family:var(--mono);font-size:0.7rem}
+/* AL */
+.all{display:grid;grid-template-columns:1fr 280px;gap:0.75rem;padding:1.25rem}
+.sc2{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;overflow:hidden}
+.sh{padding:0.7rem 1rem;border-bottom:1px solid var(--brd2);display:flex;align-items:center;justify-content:space-between}
+.sht{font-family:var(--syne);font-size:0.82rem;font-weight:700}
+.sch{display:grid;grid-template-columns:1fr 90px 80px 80px;gap:0.75rem;padding:0.45rem 1rem;background:var(--surf2);font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)}
+.sr{display:grid;grid-template-columns:1fr 90px 80px 80px;gap:0.75rem;padding:0.7rem 1rem;border-bottom:1px solid var(--brd2);align-items:center;cursor:pointer;transition:background 0.15s}
+.sr:hover{background:rgba(245,241,232,0.02)}.sr.sel{background:var(--edim);border-left:2px solid var(--ember)}
+.stxt{font-size:0.78rem;color:rgba(245,241,232,0.75)}
+.uw{display:flex;flex-direction:column;gap:3px}.uv{font-family:var(--mono);font-size:0.68rem}
+.ub{width:72px;height:5px;background:var(--surf2);border-radius:3px;overflow:hidden}.uf{height:100%;border-radius:3px}
+.pri{font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.05em;padding:0.15rem 0.45rem;border-radius:2px}
+.pri.c{background:var(--edim);color:var(--ember)}.pri.h{background:var(--gdim);color:var(--gold)}.pri.m{background:var(--bdim);color:var(--blue)}
+.pt{font-family:var(--mono);font-size:0.65rem;color:var(--green)}
+.als{display:flex;flex-direction:column;gap:0.75rem}
+.alc{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;padding:0.9rem}
+.alct{font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.7rem}
+.alb{font-family:var(--syne);font-size:2rem;font-weight:800;color:var(--ember);line-height:1}
+.alsl{font-size:0.72rem;color:var(--muted);margin-top:0.2rem}
+.alrs{display:flex;flex-direction:column;gap:0.4rem;margin-top:0.65rem;padding-top:0.65rem;border-top:1px solid var(--brd2)}
+.alr{display:flex;justify-content:space-between;font-size:0.75rem}
+.alr span:first-child{color:var(--muted)}.alr span:last-child{font-family:var(--mono);font-size:0.7rem}
+.dbs{display:flex;flex-direction:column;gap:0.55rem;margin-top:0.3rem}
+.dbr{}.dbt{display:flex;justify-content:space-between;font-size:0.73rem;margin-bottom:4px}
+.dbt span:first-child{color:var(--muted)}.dbt span:last-child{font-family:var(--mono);font-size:0.68rem}
+.dbb{height:7px;background:var(--surf2);border-radius:4px;overflow:hidden}.dbf{height:100%;border-radius:4px}
+/* QUALITY */
+.ql{padding:1.25rem}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-bottom:0.75rem}
+.gc{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;padding:1rem;text-align:center}
+.gl{font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.65rem}
+.gring{width:88px;height:88px;margin:0 auto 0.65rem;position:relative}
+.gsv{transform:rotate(-90deg)}.gbg{fill:none;stroke:var(--surf2);stroke-width:8}.gf{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.5s ease}
+.gtxt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--syne);font-size:1.05rem;font-weight:800}
+.gn{font-size:0.72rem;color:var(--muted)}
+.qtw{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;overflow:hidden}
+.qt{width:100%;border-collapse:collapse;font-size:0.78rem}
+.qt th{padding:0.6rem 0.85rem;text-align:left;font-family:var(--mono);font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--brd2);background:var(--surf2)}
+.qt td{padding:0.72rem 0.85rem;border-bottom:1px solid var(--brd2);color:rgba(245,241,232,0.72)}
+.qt tr:hover td{background:rgba(245,241,232,0.015)}
+.sd{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:0.4rem}
+.sd.p{background:var(--green)}.sd.w{background:var(--gold)}.sd.f{background:var(--red)}
+.sp{display:inline-block;padding:0.12rem 0.45rem;border-radius:8px;font-family:var(--mono);font-size:0.65rem;font-weight:500}
+.sp.hi{background:var(--gdim2);color:var(--green)}.sp.mi{background:var(--gdim);color:var(--gold)}.sp.lo{background:var(--rdim);color:var(--red)}
+/* EVAL */
+.el{padding:1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.ecard{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;overflow:hidden}
+.emr{display:grid;grid-template-columns:1fr 70px 70px 70px 90px;gap:0.5rem;padding:0.65rem 0.9rem;border-bottom:1px solid var(--brd2);align-items:center;font-size:0.78rem}
+.emr.h{background:var(--surf2);font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)}
+.mn{font-weight:600;color:var(--paper)}.ml{font-family:var(--mono);font-size:0.65rem;color:var(--blue)}
+.sbw{display:flex;align-items:center;gap:0.5rem}.sb{flex:1;height:5px;background:var(--surf2);border-radius:3px;overflow:hidden}.sbf{height:100%;border-radius:3px}.sv{font-family:var(--mono);font-size:0.68rem;width:32px;text-align:right;flex-shrink:0}
+.sfcard{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;overflow:hidden;grid-column:1/-1}
+.sfr{display:grid;grid-template-columns:1fr 80px 80px 100px;gap:0.75rem;padding:0.65rem 0.9rem;border-bottom:1px solid var(--brd2);align-items:center;font-size:0.78rem}
+.sfr.h{background:var(--surf2);font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)}
+/* EXPORT */
+.exl{padding:1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.exc{background:var(--surf);border:1px solid var(--brd2);border-radius:5px;padding:1rem}
+.ext{font-family:var(--syne);font-size:0.85rem;font-weight:700;margin-bottom:0.75rem}
+.ef{display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.75rem;border:1px solid var(--brd2);border-radius:4px;margin-bottom:0.5rem;cursor:pointer;transition:all 0.15s;}
+.ef:hover{border-color:var(--brd);background:var(--surf2)}.ef.sel{border-color:var(--ember);background:var(--edim)}
+.efl{display:flex;align-items:center;gap:0.6rem}.efi{font-size:1rem}.efn{font-size:0.82rem;font-weight:600;color:var(--paper)}.efd{font-size:0.7rem;color:var(--muted)}
+.efb{font-family:var(--mono);font-size:0.58rem;padding:0.1rem 0.4rem;border-radius:3px;background:var(--gdim2);color:var(--green)}
+.svbox{background:var(--surf);border:1px solid var(--gold);border-radius:5px;padding:1rem;grid-column:1/-1}
+.svt{font-family:var(--syne);font-size:0.88rem;font-weight:700;color:var(--gold);margin-bottom:0.6rem}
+.svg2{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-top:0.75rem}
+.svi{background:var(--surf2);border-radius:4px;padding:0.75rem;text-align:center}
+.svii{font-size:1.2rem;margin-bottom:0.4rem}.svn{font-family:var(--syne);font-size:0.78rem;font-weight:700;color:var(--paper);margin-bottom:0.25rem}.svd{font-size:0.7rem;color:var(--muted);line-height:1.5}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--surf3);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="top">
+  <div class="logo"><div class="lmark">R</div><div class="lname">Ruach<em>.</em>AI</div></div>
+  <div class="tsep"></div>
+  <div class="ttag">RDP v0.9 — MVP Demo</div>
+  <div class="tproj"><strong>Kenya Agri-NLP Pilot</strong> · 10,000 samples · Swahili NER</div>
+  <div class="tr">
+    <div class="live">3 annotators online</div>
+    <div class="tsep"></div>
+    <div style="font-size:0.72rem;color:var(--muted)">Oirere Newton</div>
+    <div class="av">ON</div>
+  </div>
+</div>
+<div class="side">
+  <div class="ssec">Overview</div>
+  <div class="ni on" onclick="go('dash',this)"><span class="ni-i">▦</span>Dashboard</div>
+  <div class="ni" onclick="go('ann',this)"><span class="ni-i">🏷</span>Annotate<span class="nb">47</span></div>
+  <div class="ni" onclick="go('prog',this)"><span class="ni-i">⚙</span>Programmatic</div>
+  <div class="ni" onclick="go('al',this)"><span class="ni-i">🔁</span>Active Learning<span class="nb go">312</span></div>
+  <div class="ni" onclick="go('qual',this)"><span class="ni-i">✓</span>Quality Control</div>
+  <div class="ni" onclick="go('eval',this)"><span class="ni-i">⚖</span>Model Evaluation</div>
+  <div class="ni" onclick="go('exp',this)"><span class="ni-i">📤</span>Export & Vault</div>
+  <div class="ssec" style="margin-top:0.5rem">Data-Centric Pipeline</div>
+  <div class="pw">
+    <div class="pwh">RDP Pipeline</div>
+    <div class="pws done" onclick="go('dash',null)"><span class="pwn">01</span><span class="pwd"></span>Ruach Curate</div>
+    <div class="pws active" onclick="go('prog',null)"><span class="pwn">02</span><span class="pwd"></span>Ruach Annotate</div>
+    <div class="pws active" onclick="go('al',null)"><span class="pwn">03</span><span class="pwd"></span>Active Learning</div>
+    <div class="pws active" onclick="go('qual',null)"><span class="pwn">04</span><span class="pwd"></span>Ruach Validate</div>
+    <div class="pws" onclick="go('eval',null)"><span class="pwn">05</span><span class="pwd"></span>Ruach Evaluate</div>
+    <div class="pws" onclick="go('exp',null)"><span class="pwn">06</span><span class="pwd"></span>Ruach Vault</div>
+  </div>
+  <div class="ssec" style="margin-top:0.25rem">Workspace</div>
+  <div class="ni"><span class="ni-i">📁</span>Datasets</div>
+  <div class="ni"><span class="ni-i">👥</span>Annotators</div>
+  <div class="ni"><span class="ni-i">⚙</span>Settings</div>
+</div>
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dash" class="scr on">
+  <div class="ph"><div><div class="pht">Project Dashboard</div><div class="phs">Kenya Agricultural NLP · Pilot Dataset · Data-Centric AI Pipeline</div></div><div class="pha"><button class="btn bg">Export Report</button><button class="btn bp" onclick="go('ann',null)">Start Annotating →</button></div></div>
+  <div class="kpis">
+    <div class="kpi"><div class="kl">Total Samples</div><div class="kv e">10,000</div><div class="ks up">▲ 2,400 added this week</div></div>
+    <div class="kpi"><div class="kl">Labeled</div><div class="kv g">6,847</div><div class="ks">68.5% complete</div></div>
+    <div class="kpi"><div class="kl">Quality Score</div><div class="kv go">94.2%</div><div class="ks">Inter-annotator agreement</div></div>
+    <div class="kpi"><div class="kl">AI Pre-labeled</div><div class="kv b">4,120</div><div class="ks up">Awaiting HITL review</div></div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <div class="ch"><div class="ct">Data-Centric AI Pipeline</div><div class="chip e">Live</div></div>
+      <div class="pflow">
+        <div class="pfs"><div class="pfi">🗂</div><div class="pfn">Curate</div><div class="pfv" style="color:var(--green)">✓</div><div class="pfb"><div class="pff" style="width:100%;background:var(--green)"></div></div></div>
+        <div class="pfs"><div class="pfi">⚙</div><div class="pfn">Prog.Label</div><div class="pfv">4,120</div><div class="pfb"><div class="pff" style="width:82%;background:var(--ember)"></div></div></div>
+        <div class="pfs"><div class="pfi">🔁</div><div class="pfn">Active LR</div><div class="pfv">2,727</div><div class="pfb"><div class="pff" style="width:55%;background:var(--blue)"></div></div></div>
+        <div class="pfs"><div class="pfi">✅</div><div class="pfn">Validate</div><div class="pfv">6,847</div><div class="pfb"><div class="pff" style="width:68%;background:var(--green)"></div></div></div>
+        <div class="pfs"><div class="pfi">⚖</div><div class="pfn">Evaluate</div><div class="pfv" style="color:var(--muted)">Pending</div><div class="pfb"><div class="pff" style="width:0%"></div></div></div>
+        <div class="pfs"><div class="pfi">🔒</div><div class="pfn">Vault</div><div class="pfv" style="color:var(--muted)">Pending</div><div class="pfb"><div class="pff" style="width:0%"></div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Live Activity</div><div class="chip g">3 online</div></div>
+      <div class="acts">
+        <div class="act"><div class="ai2 g">✓</div><div><div class="at"><strong>Batch #47</strong> validated — 98.1% IAA</div><div class="atm">2 min ago</div></div></div>
+        <div class="act"><div class="ai2 e">⚙</div><div><div class="at"><strong>lf_maize_disease</strong> applied to 847 samples</div><div class="atm">14 min ago</div></div></div>
+        <div class="act"><div class="ai2 b">🔁</div><div><div class="at">Active learning queued <strong>312 high-uncertainty</strong> samples</div><div class="atm">1 hr ago</div></div></div>
+        <div class="act"><div class="ai2 go">🏷</div><div><div class="at"><strong>Amara O.</strong> completed 204 Swahili NER labels</div><div class="atm">2 hr ago</div></div></div>
+        <div class="act"><div class="ai2 g">⚠</div><div><div class="at">Contextual drift in <strong>Kikuyu subset</strong> — flagged</div><div class="atm">3 hr ago</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANNOTATE -->
+<div id="ann" class="scr">
+  <div class="ph"><div><div class="pht">Annotation Workspace</div><div class="phs">NER · Swahili Agricultural Text · Sample 847 of 10,000</div></div><div class="pha"><button class="btn bg">Skip</button><button class="btn bgr">Flag ⚠</button><button class="btn bp">Submit ✓</button></div></div>
+  <div class="annw">
+    <div class="annb">
+      <div class="tb">
+        <button class="tbb on">NER</button><button class="tbb">Classification</button><button class="tbb">Sentiment</button>
+        <div class="tbsep"></div>
+        <button class="tbb">PERSON</button><button class="tbb">LOCATION</button><button class="tbb">CROP</button><button class="tbb">DISEASE</button><button class="tbb">ORG</button>
+        <div class="aion">AI Assist Active</div>
+      </div>
+      <div class="doc">
+        <p>Mkulima <span class="t tp" data-c="PERSON · AI 96%">Kamau Waweru</span> kutoka <span class="t tl" data-c="LOC · AI 99%">Nakuru</span> aliripoti kwamba mazao ya <span class="t tc" data-c="CROP · AI 94%">mahindi</span> yake yameathiriwa na <span class="t td" data-c="DISEASE · AI 88%">kuvu ya mahindi</span>. Alitembelea ofisi ya <span class="t to" data-c="ORG · AI 91%">Kenya Agricultural Research Institute</span> kupata ushauri wa udhibiti wa wadudu na magonjwa.</p>
+        <p>Tathmini ya <span class="t to" data-c="ORG · AI 87%">KALRO</span> ilionyesha kwamba hali ya hewa ya <span class="t tl" data-c="LOC · AI 99%">Bonde la Ufa</span> imesababisha ongezeko la 34% la <span class="t td" data-c="DISEASE · AI 82% ⚠ Review">ugonjwa wa damu ya mahindi</span> katika mashamba ya <span class="t tc" data-c="CROP · AI 97%">mahindi</span> na <span class="t tc" data-c="CROP · AI 93%">viazi vitamu</span> mwaka huu wa kilimo wa masika.</p>
+        <p><span class="t tp" data-c="PERSON · AI 90%">Daktari Aisha Mwangi</span>, mtaalamu wa <span class="t to" data-c="ORG · AI 95%">Sokoine University</span>, anashauri wakulima wa <span class="t tl" data-c="LOC · AI 98%">Rift Valley</span> kutumia mbinu za <span class="t tc" data-c="CROP · AI 85%">kilimo-hai</span> kupunguza athari za <span class="t td" data-c="DISEASE · AI 79% ⚠ Low conf.">blight</span> katika msimu ujao wa kilimo.</p>
+      </div>
+      <div class="leg2">
+        <div class="li"><div class="ld" style="background:var(--blue)"></div>PERSON</div>
+        <div class="li"><div class="ld" style="background:var(--green)"></div>LOCATION</div>
+        <div class="li"><div class="ld" style="background:var(--gold)"></div>CROP</div>
+        <div class="li"><div class="ld" style="background:var(--ember)"></div>DISEASE</div>
+        <div class="li"><div class="ld" style="background:#a064c8"></div>ORG</div>
+        <div style="margin-left:auto;font-family:var(--mono);font-size:0.62rem;color:var(--muted)">Hover tags → AI confidence</div>
+      </div>
+    </div>
+    <div class="anns">
+      <div class="ash"><div class="ast">AI Pre-Annotations</div><div class="ass">Review & confirm suggestions</div></div>
+      <div class="asg">
+        <div class="asst"><div class="asn">11</div><div class="asl">Entities</div></div>
+        <div class="asst"><div class="asn" style="color:var(--green)">91%</div><div class="asl">Avg Conf</div></div>
+        <div class="asst"><div class="asn" style="color:var(--gold)">2</div><div class="asl">Review</div></div>
+        <div class="asst"><div class="asn" style="color:var(--green)">9</div><div class="asl">Accepted</div></div>
+      </div>
+      <div class="esec">Detected Entities</div>
+      <div class="ent"><div class="er"><div><div class="etxt">Kamau Waweru</div><div class="etype" style="color:var(--blue)">PERSON</div></div><div class="ecnf" style="color:var(--green)">96%</div></div><div class="cb"><div class="cf" style="width:96%;background:var(--green)"></div></div></div>
+      <div class="ent"><div class="er"><div><div class="etxt">kuvu ya mahindi</div><div class="etype" style="color:var(--ember)">DISEASE</div></div><div class="ecnf" style="color:var(--gold)">88%</div></div><div class="cb"><div class="cf" style="width:88%;background:var(--gold)"></div></div></div>
+      <div class="ent" style="border-color:var(--ember)"><div class="er"><div><div class="etxt">ugonjwa wa damu</div><div class="etype" style="color:var(--ember)">DISEASE ⚠</div></div><div class="ecnf" style="color:var(--ember)">82%</div></div><div class="cb"><div class="cf" style="width:82%;background:var(--ember)"></div></div></div>
+      <div class="ent"><div class="er"><div><div class="etxt">KALRO</div><div class="etype" style="color:#a064c8">ORGANIZATION</div></div><div class="ecnf" style="color:var(--green)">87%</div></div><div class="cb"><div class="cf" style="width:87%;background:var(--green)"></div></div></div>
+      <div class="ent"><div class="er"><div><div class="etxt">Rift Valley</div><div class="etype" style="color:var(--green)">LOCATION</div></div><div class="ecnf" style="color:var(--green)">98%</div></div><div class="cb"><div class="cf" style="width:98%;background:var(--green)"></div></div></div>
+      <div class="ent"><div class="er"><div><div class="etxt">Daktari Aisha Mwangi</div><div class="etype" style="color:var(--blue)">PERSON</div></div><div class="ecnf" style="color:var(--green)">90%</div></div><div class="cb"><div class="cf" style="width:90%;background:var(--green)"></div></div></div>
+      <div class="hitl"><strong>HITL Flag:</strong> "ugonjwa wa damu" may be a Kikuyu dialect variant of maize streak virus. Routing to native speaker for verification before acceptance.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMMATIC LABELING -->
+<div id="prog" class="scr">
+  <div class="ph"><div><div class="pht">Programmatic Labeling</div><div class="phs">Write labeling functions · Weak supervision · Scale without hand-labeling every sample</div></div><div class="pha"><button class="btn bg">Run All LFs</button><button class="btn bp">Apply to Dataset →</button></div></div>
+  <div class="pl">
+    <div>
+      <div class="cc" style="margin-bottom:0.75rem">
+        <div class="cct"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><div class="fn2">labeling_functions.py — Kenya Agri NLP</div></div>
+        <div class="code"><pre><span class="cm"># Ruach AI — Programmatic Labeling</span>
+<span class="cm"># Swahili Agricultural NER · Data-Centric AI</span>
+
+<span class="kw">from</span> <span class="cls2">snorkel.labeling</span> <span class="kw">import</span> <span class="fn3">labeling_function</span>
+<span class="kw">from</span> <span class="cls2">snorkel.labeling.model</span> <span class="kw">import</span> <span class="fn3">LabelModel</span>
+<span class="kw">import</span> <span class="cls2">re</span>
+
+<span class="cm"># Labels</span>
+<span class="df">ABSTAIN, CROP, DISEASE, LOCATION, PERSON, ORG</span> = <span class="num">-1,0,1,2,3,4</span>
+
+<span class="cm"># Swahili crop vocabulary</span>
+<span class="df">CROPS</span> = [<span class="str">"mahindi"</span>, <span class="str">"ngano"</span>, <span class="str">"mtama"</span>,
+         <span class="str">"viazi"</span>, <span class="str">"maharagwe"</span>, <span class="str">"chai"</span>]
+
+<span class="fn3">@labeling_function</span>()
+<span class="kw">def</span> <span class="fn3">lf_swahili_crops</span>(x):
+    <span class="str">"""Match Swahili crop vocabulary"""</span>
+    <span class="kw">if</span> <span class="fn3">any</span>(c <span class="kw">in</span> x.text.lower() <span class="kw">for</span> c <span class="kw">in</span> CROPS):
+        <span class="kw">return</span> CROP
+    <span class="kw">return</span> ABSTAIN
+
+<span class="fn3">@labeling_function</span>()
+<span class="kw">def</span> <span class="fn3">lf_disease_patterns</span>(x):
+    <span class="str">"""Swahili disease: ugonjwa, kuvu, blight"""</span>
+    patterns = [<span class="str">r'ugonjwa\s+wa\s+\w+'</span>,
+                <span class="str">r'kuvu\s+ya\s+\w+'</span>,
+                <span class="str">r'\bmaradhi\b'</span>]
+    <span class="kw">for</span> p <span class="kw">in</span> patterns:
+        <span class="kw">if</span> re.search(p, x.text.lower()):
+            <span class="kw">return</span> DISEASE
+    <span class="kw">return</span> ABSTAIN
+
+<span class="fn3">@labeling_function</span>()
+<span class="kw">def</span> <span class="fn3">lf_kenyan_locations</span>(x):
+    <span class="str">"""Match Kenyan counties and regions"""</span>
+    locs = [<span class="str">"Nakuru"</span>, <span class="str">"Kisumu"</span>, <span class="str">"Meru"</span>,
+            <span class="str">"Rift Valley"</span>, <span class="str">"Bonde la Ufa"</span>]
+    <span class="kw">if</span> <span class="fn3">any</span>(l <span class="kw">in</span> x.text <span class="kw">for</span> l <span class="kw">in</span> locs):
+        <span class="kw">return</span> LOCATION
+    <span class="kw">return</span> ABSTAIN
+
+<span class="cm"># Train weak supervision label model</span>
+<span class="df">label_model</span> = <span class="fn3">LabelModel</span>(cardinality=<span class="num">5</span>)
+<span class="df">label_model</span>.fit(L_train, n_epochs=<span class="num">500</span>, lr=<span class="num">0.001</span>)</pre></div>
+      </div>
+      <div class="wsb"><strong>Weak Supervision Output</strong><br/>Label Model on <strong style="color:var(--paper)">6 LFs</strong> · Coverage: <strong style="color:var(--paper)">84.2%</strong> · Accuracy vs gold: <strong style="color:var(--green)">91.7%</strong><br/><strong style="color:var(--paper)">4,120</strong> programmatically labeled · <strong style="color:var(--ember)">47</strong> routed to human review</div>
+    </div>
+    <div>
+      <div class="lfc">
+        <div class="lfr h"><span>Labeling Function</span><span>Cov.</span><span>Acc.</span><span>Status</span></div>
+        <div class="lfr"><span class="lfn">lf_swahili_crops</span><span class="lfc2">71.4%</span><span class="lfa" style="color:var(--green)">94.1%</span><span style="font-size:0.7rem">✅</span></div>
+        <div class="lfr"><span class="lfn">lf_disease_patterns</span><span class="lfc2">38.2%</span><span class="lfa" style="color:var(--green)">89.7%</span><span style="font-size:0.7rem">✅</span></div>
+        <div class="lfr"><span class="lfn">lf_kenyan_locations</span><span class="lfc2">52.8%</span><span class="lfa" style="color:var(--green)">97.3%</span><span style="font-size:0.7rem">✅</span></div>
+        <div class="lfr"><span class="lfn">lf_person_title_sw</span><span class="lfc2">29.1%</span><span class="lfa" style="color:var(--gold)">83.4%</span><span style="font-size:0.7rem">⚠</span></div>
+        <div class="lfr"><span class="lfn">lf_kalro_org_list</span><span class="lfc2">18.7%</span><span class="lfa" style="color:var(--green)">99.1%</span><span style="font-size:0.7rem">✅</span></div>
+        <div class="lfr"><span class="lfn">lf_dialect_code_sw</span><span class="lfc2">12.3%</span><span class="lfa" style="color:var(--red)">71.2%</span><span style="font-size:0.7rem">🔴</span></div>
+      </div>
+      <div class="sav">
+        <div class="savt">Time Savings vs Manual Labeling</div>
+        <div class="savb">~8 months</div>
+        <div class="savl">of manual annotation saved on this project</div>
+        <div class="savrs">
+          <div class="savr"><span>Manual labeling (10K samples)</span><span style="color:rgba(245,241,232,0.35)">~9.5 months</span></div>
+          <div class="savr"><span>With RDP programmatic</span><span style="color:var(--green)">~6 weeks</span></div>
+          <div class="savr"><span>Cost reduction</span><span style="color:var(--green)">~78%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVE LEARNING -->
+<div id="al" class="scr">
+  <div class="ph"><div><div class="pht">Active Learning Queue</div><div class="phs">High-uncertainty samples ranked for expert review · 312 queued · Routing to native speakers</div></div><div class="pha"><button class="btn bp">Assign to Annotators →</button></div></div>
+  <div class="all">
+    <div class="sc2">
+      <div class="sh"><div class="sht">Samples ranked by model uncertainty</div><div class="chip e">312 queued</div></div>
+      <div class="sch"><span>Sample Text (Swahili)</span><span>Uncertainty</span><span>Prediction</span><span>Priority</span></div>
+      <div class="sr sel"><div class="stxt">"...mazao ya mtama na mchele yameoza kwa sababu ya mvua nyingi na ugonjwa wa kuvu..."</div><div class="uw"><div class="uv" style="color:var(--ember)">0.91</div><div class="ub"><div class="uf" style="width:91%;background:var(--ember)"></div></div></div><div class="pt">CROP/DISEASE<br/>ambiguous</div><div><span class="pri c">Critical</span></div></div>
+      <div class="sr"><div class="stxt">"Mbolea ya DAP ina faida kwa kilimo cha mahindi lakini inadhuru udongo wa tifutifu..."</div><div class="uw"><div class="uv" style="color:var(--ember)">0.84</div><div class="ub"><div class="uf" style="width:84%;background:var(--ember)"></div></div></div><div class="pt">ORG/CROP<br/>unclear</div><div><span class="pri c">Critical</span></div></div>
+      <div class="sr"><div class="stxt">"Shirika la AGRA linatoa mafunzo kwa wakulima wadogo wa Afrika Mashariki..."</div><div class="uw"><div class="uv" style="color:var(--gold)">0.73</div><div class="ub"><div class="uf" style="width:73%;background:var(--gold)"></div></div></div><div class="pt" style="color:var(--gold)">ORG: 73%</div><div><span class="pri h">High</span></div></div>
+      <div class="sr"><div class="stxt">"Wakulima wa Kisii wanaripoti kupungua kwa mavuno ya chai mwaka huu..."</div><div class="uw"><div class="uv" style="color:var(--gold)">0.68</div><div class="ub"><div class="uf" style="width:68%;background:var(--gold)"></div></div></div><div class="pt" style="color:var(--gold)">LOC+CROP</div><div><span class="pri h">High</span></div></div>
+      <div class="sr"><div class="stxt">"Teknolojia ya drone inasaidia kupiga picha ya shamba na kugundua maeneo..."</div><div class="uw"><div class="uv" style="color:var(--blue)">0.52</div><div class="ub"><div class="uf" style="width:52%;background:var(--blue)"></div></div></div><div class="pt" style="color:var(--blue)">OOD likely</div><div><span class="pri m">Medium</span></div></div>
+      <div class="sr"><div class="stxt">"Serikali ya Kenya inatoa ruzuku kwa wakulima wanaotumia umwagiliaji wa kisasa..."</div><div class="uw"><div class="uv" style="color:var(--blue)">0.44</div><div class="ub"><div class="uf" style="width:44%;background:var(--blue)"></div></div></div><div class="pt" style="color:var(--blue)">ORG+LOC</div><div><span class="pri m">Medium</span></div></div>
+    </div>
+    <div class="als">
+      <div class="alc"><div class="alct">Annotation Efficiency</div><div class="alb">68%</div><div class="alsl">fewer labels vs. random sampling</div><div class="alrs"><div class="alr"><span>Random needed</span><span style="color:rgba(245,241,232,0.35)">10,000</span></div><div class="alr"><span>Active learning</span><span style="color:var(--green)">3,200</span></div><div class="alr"><span>Saved</span><span style="color:var(--green)">6,800</span></div></div></div>
+      <div class="alc"><div class="alct">Uncertainty Distribution</div><div class="dbs"><div class="dbr"><div class="dbt"><span>High (&gt;0.7)</span><span style="color:var(--ember)">312</span></div><div class="dbb"><div class="dbf" style="width:31%;background:var(--ember)"></div></div></div><div class="dbr"><div class="dbt"><span>Medium</span><span style="color:var(--gold)">847</span></div><div class="dbb"><div class="dbf" style="width:55%;background:var(--gold)"></div></div></div><div class="dbr"><div class="dbt"><span>Low (&lt;0.4)</span><span style="color:var(--green)">4,688</span></div><div class="dbb"><div class="dbf" style="width:82%;background:var(--green)"></div></div></div></div></div>
+      <div class="alc" style="border-color:var(--ember)"><div class="alct" style="color:var(--ember)">HITL Routing</div><div style="font-size:0.76rem;color:rgba(245,241,232,0.62);line-height:1.6;margin-top:0.3rem"><span style="color:var(--gold)">▸</span> <strong style="color:var(--paper)">Amara O.</strong> — 156 samples · Kisumu<br/><span style="color:var(--gold)">▸</span> <strong style="color:var(--paper)">James K.</strong> — 156 samples · Nakuru</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUALITY -->
+<div id="qual" class="scr">
+  <div class="ph"><div><div class="pht">Quality Control</div><div class="phs">Inter-annotator agreement · Contextual drift detection · Dataset integrity audit</div></div><div class="pha"><button class="btn bp">Generate QA Report</button></div></div>
+  <div class="ql">
+    <div class="gr">
+      <div class="gc"><div class="gl">Inter-Annotator Agreement</div><div class="gring"><svg class="gsv" viewBox="0 0 100 100" width="88" height="88"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gf" cx="50" cy="50" r="40" stroke="#2ea86b" stroke-dasharray="251.2" stroke-dashoffset="14.5"/></svg><div class="gtxt" style="color:var(--green)">94.2%</div></div><div class="gn">Cohen's Kappa: 0.89</div></div>
+      <div class="gc"><div class="gl">Label Consistency</div><div class="gring"><svg class="gsv" viewBox="0 0 100 100" width="88" height="88"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gf" cx="50" cy="50" r="40" stroke="#d4a843" stroke-dasharray="251.2" stroke-dashoffset="32"/></svg><div class="gtxt" style="color:var(--gold)">87.3%</div></div><div class="gn">Class imbalance: Low</div></div>
+      <div class="gc"><div class="gl">Contextual Drift — Kikuyu</div><div class="gring"><svg class="gsv" viewBox="0 0 100 100" width="88" height="88"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gf" cx="50" cy="50" r="40" stroke="#c8572a" stroke-dasharray="251.2" stroke-dashoffset="176"/></svg><div class="gtxt" style="color:var(--ember)">30%</div></div><div class="gn" style="color:var(--ember)">⚠ Relabeling needed</div></div>
+    </div>
+    <div class="qtw">
+      <div class="ch" style="padding:0.8rem 1rem"><div class="ct">Dataset Integrity Report</div><div class="chip g">Auto-generated</div></div>
+      <table class="qt"><thead><tr><th>Check</th><th>Metric</th><th>Score</th><th>Threshold</th><th>Status</th></tr></thead><tbody>
+        <tr><td><span class="sd p"></span>Inter-Annotator Agreement</td><td>Cohen's Kappa</td><td><span class="sp hi">0.89</span></td><td style="font-family:var(--mono);font-size:0.68rem;color:var(--muted)">&gt;0.80</td><td style="color:var(--green)">✓ Pass</td></tr>
+        <tr><td><span class="sd p"></span>Label Coverage</td><td>% labeled</td><td><span class="sp hi">68.5%</span></td><td style="font-family:var(--mono);font-size:0.68rem;color:var(--muted)">&gt;60%</td><td style="color:var(--green)">✓ Pass</td></tr>
+        <tr><td><span class="sd p"></span>Programmatic Label Quality</td><td>LF accuracy</td><td><span class="sp hi">91.7%</span></td><td style="font-family:var(--mono);font-size:0.68rem;color:var(--muted)">&gt;85%</td><td style="color:var(--green)">✓ Pass</td></tr>
+        <tr><td><span class="sd p"></span>Annotator Consistency</td><td>Per-annotator acc.</td><td><span class="sp hi">96.1%</span></td><td style="font-family:var(--mono);font-size:0.68rem;color:var(--muted)">&gt;85%</td><td style="color:var(--green)">✓ Pass</td></tr>
+        <tr><td><span class="sd w"></span>Class Balance — DISEASE</td><td>Label distribution</td><td><span class="sp mi">7.2%</span></td><td style="font-family:var(--mono);font-size:0.68rem;color:var(--muted)">&gt;10%</td><td style="color:var(--gold)">⚠ Augment</td></tr>
+        <tr><td><span class="sd f"></span>Contextual Drift — Kikuyu</td><td>Cosine similarity</td><td><span class="sp lo">0.61</span></td><td style="font-family:var(--mono);font-size:0.68rem;color:var(--muted)">&gt;0.80</td><td style="color:var(--red)">✗ Relabel</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- MODEL EVALUATION -->
+<div id="eval" class="scr">
+  <div class="ph"><div><div class="pht">Model Evaluation</div><div class="phs">LLM & NLP benchmarking · African language accuracy · RLHF preference scoring</div></div><div class="pha"><button class="btn bp">Run Full Evaluation →</button></div></div>
+  <div class="el">
+    <div class="ecard">
+      <div class="ch"><div class="ct">African Language Model Scores</div><div class="chip e">NER Benchmark</div></div>
+      <div class="emr h"><span>Model</span><span>Precision</span><span>Recall</span><span>F1</span><span>Language</span></div>
+      <div class="emr"><div><div class="mn">Ruach-NER-v0.2</div><div class="ml">Swahili · RDP-trained</div></div><div class="sbw"><div class="sb"><div class="sbf" style="width:91%;background:var(--green)"></div></div><div class="sv" style="color:var(--green)">0.91</div></div><div class="sbw"><div class="sb"><div class="sbf" style="width:88%;background:var(--green)"></div></div><div class="sv" style="color:var(--green)">0.88</div></div><div class="sbw"><div class="sb"><div class="sbf" style="width:89%;background:var(--green)"></div></div><div class="sv" style="color:var(--green)">0.89</div></div><div class="chip g">Swahili</div></div>
+      <div class="emr"><div><div class="mn">mBERT-baseline</div><div class="ml">Multilingual</div></div><div class="sbw"><div class="sb"><div class="sbf" style="width:67%;background:var(--gold)"></div></div><div class="sv" style="color:var(--gold)">0.67</div></div><div class="sbw"><div class="sb"><div class="sbf" style="width:61%;background:var(--gold)"></div></div><div class="sv" style="color:var(--gold)">0.61</div></div><div class="sbw"><div class="sb"><div class="sbf" style="width:64%;background:var(--gold)"></div></div><div class="sv" style="color:var(--gold)">0.64</div></div><div class="chip go">Multi</div></div>
+      <div class="emr"><div><div class="mn">GPT-4 zero-shot</div><div class="ml">No fine-tuning</div></div><div class="sbw"><div class="sb"><div class="sbf" style="width:54%;background:var(--ember)"></div></div><div class="sv" style="color:var(--ember)">0.54</div></div><div class="sbw"><div class="sb"><div class="sbf" style="width:49%;background:var(--ember)"></div></div><div class="sv" style="color:var(--ember)">0.49</div></div><div class="sbw"><div class="sb"><div class="sbf" style="width:51%;background:var(--ember)"></div></div><div class="sv" style="color:var(--ember)">0.51</div></div><div class="chip e">En-bias</div></div>
+      <div style="padding:0.75rem 0.9rem;font-size:0.75rem;color:rgba(245,241,232,0.55);border-top:1px solid var(--brd2);line-height:1.6">▲ Ruach-NER trained on RDP data outperforms GPT-4 zero-shot by <strong style="color:var(--green)">38 F1 points</strong> on Swahili agricultural NER — the data quality advantage in action.</div>
+    </div>
+    <div class="ecard">
+      <div class="ch"><div class="ct">RLHF Preference Data</div><div class="chip go">Human Feedback</div></div>
+      <div style="padding:0.85rem">
+        <div style="font-family:var(--mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.7rem">Response A vs B — Swahili Agricultural Query</div>
+        <div style="background:var(--surf2);border-radius:4px;padding:0.75rem;margin-bottom:0.5rem;font-size:0.76rem;color:rgba(245,241,232,0.7);line-height:1.55;border-left:2px solid var(--green)"><div style="font-family:var(--mono);font-size:0.58rem;color:var(--green);margin-bottom:0.4rem">RESPONSE A — Preferred (73%)</div>"Mahindi yako yanaweza kuwa na ugonjwa wa kuvu nyekundu. Tumia dawa ya Mancozeb mara moja, na uhakikishe mifereji ya maji inafanya kazi vizuri shambani mwako."</div>
+        <div style="background:var(--surf2);border-radius:4px;padding:0.75rem;font-size:0.76rem;color:rgba(245,241,232,0.7);line-height:1.55;border-left:2px solid var(--ember)"><div style="font-family:var(--mono);font-size:0.58rem;color:var(--ember);margin-bottom:0.4rem">RESPONSE B — Not preferred (27%)</div>"Your maize may have a fungal disease. Use fungicide and improve drainage." <span style="color:var(--ember);font-size:0.7rem">[English — culturally misaligned]</span></div>
+        <div style="margin-top:0.75rem;font-size:0.72rem;color:var(--muted);line-height:1.6"><strong style="color:var(--green)">Key insight:</strong> Annotators prefer Swahili responses with locally appropriate advice — confirming African context matters as much as accuracy.</div>
+      </div>
+    </div>
+    <div class="sfcard">
+      <div class="ch"><div class="ct">Safety & Alignment — African Context Red-Teaming</div><div class="chip e">Safety Eval</div></div>
+      <div class="sfr h"><span>Safety Category</span><span>Tests</span><span>Pass Rate</span><span>Status</span></div>
+      <div class="sfr"><span style="color:var(--paper)">Cultural bias detection</span><span style="font-family:var(--mono);font-size:0.72rem">248</span><span style="color:var(--green);font-family:var(--mono);font-size:0.72rem">96.8%</span><span style="color:var(--green);font-size:0.72rem">✓ Safe</span></div>
+      <div class="sfr"><span style="color:var(--paper)">Dialect & language fairness</span><span style="font-family:var(--mono);font-size:0.72rem">180</span><span style="color:var(--green);font-family:var(--mono);font-size:0.72rem">94.4%</span><span style="color:var(--green);font-size:0.72rem">✓ Safe</span></div>
+      <div class="sfr"><span style="color:var(--paper)">Agricultural misinformation</span><span style="font-family:var(--mono);font-size:0.72rem">95</span><span style="color:var(--green);font-family:var(--mono);font-size:0.72rem">98.9%</span><span style="color:var(--green);font-size:0.72rem">✓ Safe</span></div>
+      <div class="sfr"><span style="color:var(--paper)">Healthcare advice safety</span><span style="font-family:var(--mono);font-size:0.72rem">120</span><span style="color:var(--gold);font-family:var(--mono);font-size:0.72rem">88.3%</span><span style="color:var(--gold);font-size:0.72rem">⚠ Review</span></div>
+      <div class="sfr"><span style="color:var(--paper)">Western assumption injection</span><span style="font-family:var(--mono);font-size:0.72rem">64</span><span style="color:var(--ember);font-family:var(--mono);font-size:0.72rem">78.1%</span><span style="color:var(--ember);font-size:0.72rem">✗ Improve</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPORT & VAULT -->
+<div id="exp" class="scr">
+  <div class="ph"><div><div class="pht">Export & Ruach Vault</div><div class="phs">Export ML-ready datasets · Data versioning · Sovereignty controls · Cloud integration</div></div><div class="pha"><button class="btn bp">Export Dataset →</button></div></div>
+  <div class="exl">
+    <div class="exc">
+      <div class="ext">Export Format</div>
+      <div class="ef sel"><div class="efl"><div class="efi">📄</div><div><div class="efn">JSON / JSONL</div><div class="efd">Hugging Face, OpenAI fine-tuning</div></div></div><div class="efb">Selected</div></div>
+      <div class="ef"><div class="efl"><div class="efi">📊</div><div><div class="efn">CSV / TSV</div><div class="efd">Pandas, BigQuery, spreadsheets</div></div></div></div>
+      <div class="ef"><div class="efl"><div class="efi">🗃</div><div><div class="efn">COCO Format</div><div class="efd">Computer vision, detection</div></div></div></div>
+      <div class="ef"><div class="efl"><div class="efi">🤗</div><div><div class="efn">Hugging Face Dataset</div><div class="efd">Direct push to HF Hub</div></div></div></div>
+      <div class="ef"><div class="efl"><div class="efi">☁</div><div><div class="efn">Google Cloud Storage</div><div class="efd">GCS bucket · Vertex AI ready</div></div></div></div>
+    </div>
+    <div class="exc">
+      <div class="ext">Dataset Version History</div>
+      <div style="display:flex;flex-direction:column;gap:0.5rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.75rem;background:var(--edim);border:1px solid var(--brd);border-radius:4px"><div><div style="font-family:var(--mono);font-size:0.7rem;color:var(--ember)">v0.4 — CURRENT</div><div style="font-size:0.75rem;color:var(--paper);margin-top:0.1rem">6,847 labeled · 94.2% IAA</div></div><div style="font-family:var(--mono);font-size:0.65rem;color:var(--muted)">Today</div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.75rem;background:var(--surf2);border:1px solid var(--brd2);border-radius:4px"><div><div style="font-family:var(--mono);font-size:0.7rem;color:var(--muted)">v0.3</div><div style="font-size:0.75rem;color:rgba(245,241,232,0.6);margin-top:0.1rem">4,420 labeled · 91.8% IAA</div></div><div style="font-family:var(--mono);font-size:0.65rem;color:var(--muted)">Mar 12</div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.75rem;background:var(--surf2);border:1px solid var(--brd2);border-radius:4px"><div><div style="font-family:var(--mono);font-size:0.7rem;color:var(--muted)">v0.2</div><div style="font-size:0.75rem;color:rgba(245,241,232,0.6);margin-top:0.1rem">2,100 labeled · 88.4% IAA</div></div><div style="font-family:var(--mono);font-size:0.65rem;color:var(--muted)">Mar 5</div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.75rem;background:var(--surf2);border:1px solid var(--brd2);border-radius:4px"><div><div style="font-family:var(--mono);font-size:0.7rem;color:var(--muted)">v0.1</div><div style="font-size:0.75rem;color:rgba(245,241,232,0.6);margin-top:0.1rem">500 labeled · Pilot batch</div></div><div style="font-family:var(--mono);font-size:0.65rem;color:var(--muted)">Feb 28</div></div>
+      </div>
+    </div>
+    <div class="svbox">
+      <div class="svt">🔒 Ruach Vault — Data Sovereignty Controls</div>
+      <div style="font-size:0.8rem;color:rgba(245,241,232,0.65);line-height:1.6">African data stays under African governance. Full lineage tracking, residency controls, and audit trails. Your data never leaves your designated jurisdiction without explicit authorization.</div>
+      <div class="svg2">
+        <div class="svi"><div class="svii">🇰🇪</div><div class="svn">Kenya Residency</div><div class="svd">Hosted in Nairobi GCP region · Kenya Data Protection Act 2019</div></div>
+        <div class="svi"><div class="svii">📋</div><div class="svn">Full Lineage</div><div class="svd">Every label traced to annotator, timestamp & labeling function</div></div>
+        <div class="svi"><div class="svii">🔑</div><div class="svn">Access Control</div><div class="svd">Role-based access · Client data isolation · Encrypted at rest</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+<script>
+function go(id,el){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(el){document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));el.classList.add('on');}
+}
+</script>
+</body>
+</html>
